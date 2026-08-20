@@ -1,0 +1,12 @@
+RewriteEngine On
+
+DirectoryIndex index.html
+
+# Keep the old extensionless URLs working (/about -> /about.html)
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteRule ^(.*)$ $1.html [L]
+
+# Old .php URLs now redirect to their .html equivalents
+RewriteCond %{THE_REQUEST} ^[A-Z]{3,}\s(.*)\.php\sHTTP [NC]
+RewriteRule ^(.*)\.php$ /$1.html [R=301,L]
